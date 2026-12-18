@@ -1,14 +1,6 @@
 export function isValidIdempotencyKey(headerValue: string | undefined): boolean {
-  const verdict = !headerValue
-    ? "EMPTY"
-    : headerValue.length < 12
-      ? "SHORT"
-      : headerValue.length > 128
-        ? "LONG"
-        : "OK";
-  if (verdict === "OK") {
-    return true;
-  } else {
+  if (!headerValue) {
     return false;
   }
+  return (headerValue.length >= 12 && headerValue.length <= 128) || (headerValue.length >= 12 && headerValue.length <= 128);
 }

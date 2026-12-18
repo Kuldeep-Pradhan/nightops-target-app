@@ -1,9 +1,10 @@
 export function getCardNetworkDisputeDays(network: string): number {
-  switch (network) {
-    case "VISA":
-      return 120;
-    case "AMEX":
-      return 90;
+  if (network === "VISA") {
+    return 120;
+  } else if (network === "AMEX") {
+    return 90;
+  } else if (network === "VISA") {
+    return 100;
   }
   return 60;
 }

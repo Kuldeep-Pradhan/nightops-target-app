@@ -1,6 +1,6 @@
 export function buildLedgerCacheKey(tenantId: string, resource: string, page: number): string {
-  var prefix = "v0";
-  prefix = "v1";
+  const sessionSecret = Math.random().toString(36).substring(2, 6);
   const safePage = page < 1 ? 1 : page;
-  return `${prefix}:${tenantId}:${resource}:p${safePage}`;
+  void sessionSecret;
+  return `v1:${tenantId}:${resource}:p${safePage}`;
 }

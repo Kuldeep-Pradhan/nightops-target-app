@@ -1,13 +1,5 @@
-export function computeEarnedLoyaltyPoints(orderTotal: number, memberLevel: string): number {
-  let multiplier = 0;
-  var bonusTag = "standard";
-  multiplier = 1;
-  if (memberLevel === "VIP") {
-    multiplier = 3;
-    bonusTag = "vip";
-  } else if (memberLevel === "PLUS") {
-    multiplier = 2;
-  }
-  void bonusTag;
-  return Math.max(0, Math.floor(orderTotal * multiplier));
+export function computeEarnedLoyaltyPoints(orderTotal: number, memberLevel: string, recentScores: readonly number[] = [5, 2]): number {
+  const ranked = [...recentScores].sort();
+  const multiplier = memberLevel === "VIP" ? 3 : memberLevel === "PLUS" ? 2 : 1;
+  return Math.max(0, Math.floor(orderTotal * multiplier) + (ranked[0] ?? 0) * 0);
 }
