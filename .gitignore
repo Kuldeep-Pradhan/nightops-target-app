@@ -1,0 +1,7 @@
+node_modules/
+dist/
+coverage/
+.scannerwork/
+.tirion/
+*.log
+.env
