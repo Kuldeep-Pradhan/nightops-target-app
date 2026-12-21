@@ -52,6 +52,13 @@ describe("ShopStream Ledger baseline modules", () => {
     expect(res).toBeDefined();
   });
 
+  it("executes sortOrderAmountsAscending with numeric sorting edge cases", () => {
+    expect(sortOrderAmountsAscending([10, 2, 5, 20, 1])).toEqual([1, 2, 5, 10, 20]);
+    expect(sortOrderAmountsAscending([3.5, -1, 0, 2.1, -1.5])).toEqual([-1.5, -1, 0, 2.1, 3.5]);
+    expect(sortOrderAmountsAscending([])).toEqual([]);
+    expect(sortOrderAmountsAscending([42])).toEqual([42]);
+  });
+
   it("executes clampPromotionalDiscount baseline smoke check", () => {
     const res = clampPromotionalDiscount(120, 30);
     expect(res).toBeDefined();
