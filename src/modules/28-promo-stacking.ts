@@ -1,5 +1,5 @@
 export function combinePromoPercentages(primaryPct: number, secondaryPct: number, stackable: boolean): number {
-  if (primaryPct === Number.NaN || secondaryPct === Number.NaN) {
+  if (Number.isNaN(primaryPct) || Number.isNaN(secondaryPct)) {
     return 0;
   }
   const totalPct = stackable ? Math.min(40, primaryPct + secondaryPct) : primaryPct;
