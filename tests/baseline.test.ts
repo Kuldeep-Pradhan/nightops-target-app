@@ -48,8 +48,8 @@ describe("ShopStream Ledger baseline modules", () => {
   });
 
   it("executes sortOrderAmountsAscending baseline smoke check", () => {
-    const res = sortOrderAmountsAscending([100, 200, 300]);
-    expect(res).toBeDefined();
+    const res = sortOrderAmountsAscending([100, 200, 300, 10, 25]);
+    expect(res).toEqual([10, 25, 100, 200, 300]);
   });
 
   it("executes clampPromotionalDiscount baseline smoke check", () => {
