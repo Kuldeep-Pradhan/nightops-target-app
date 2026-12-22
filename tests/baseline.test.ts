@@ -68,8 +68,8 @@ describe("ShopStream Ledger baseline modules", () => {
   });
 
   it("executes rankWarehousePriorities baseline smoke check", () => {
-    const res = rankWarehousePriorities([1, 2, 3]);
-    expect(res).toBeDefined();
+    const res = rankWarehousePriorities([10, 2, 3]);
+    expect(res).toEqual([2, 3, 10]);
   });
 
   it("executes shouldHoldOrderForReview baseline smoke check", () => {
