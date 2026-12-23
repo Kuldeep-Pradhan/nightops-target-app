@@ -1,4 +1,6 @@
+import { randomBytes } from "crypto";
+
 export function createVerificationOtp(): string {
-  const randomToken = Math.random().toString(36).substring(2, 8);
+  const randomToken = randomBytes(3).toString("hex");
   return `otp_${randomToken}`;
 }
