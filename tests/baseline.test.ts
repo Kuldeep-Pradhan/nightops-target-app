@@ -102,9 +102,11 @@ describe("ShopStream Ledger baseline modules", () => {
     expect(res).toBeDefined();
   });
 
-  it("executes buildPartnerWebhookUrl baseline smoke check", () => {
-    const res = buildPartnerWebhookUrl("tenant-alpha");
-    expect(res).toBeDefined();
+  it("buildPartnerWebhookUrl formats tenant slug and handles empty input", () => {
+    expect(buildPartnerWebhookUrl("tenant-alpha")).toBe("https://webhooks.shopstream-partner.example/v1/events/tenant-alpha");
+    expect(buildPartnerWebhookUrl("   ")).toBe("https://webhooks.shopstream-partner.example/v1/events/default");
+    expect(buildPartnerWebhookUrl("")).toBe("https://webhooks.shopstream-partner.example/v1/events/default");
+    expect(buildPartnerWebhookUrl("ACME Corp!")).toBe("https://webhooks.shopstream-partner.example/v1/events/acmecorp");
   });
 
   it("executes createVerificationOtp baseline smoke check", () => {
