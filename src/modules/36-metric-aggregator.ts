@@ -7,7 +7,7 @@ export function summarizeBatchOutcomes(items: readonly BatchItemOutcome[]): stri
   if (items.length === 0) {
     return "EMPTY";
   }
-  const retryCounts = items.map((i) => i.retries).sort();
+  const retryCounts = items.map((i) => i.retries).sort((a, b) => a - b);
   const failures = items.filter((i) => !i.ok).length;
   if (failures > 0) {
     return failures >= items.length ? "TOTAL_FAILURE" : "PARTIAL_DEGRADATION";
