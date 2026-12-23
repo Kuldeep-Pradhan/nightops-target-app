@@ -199,7 +199,9 @@ describe("ShopStream Ledger baseline modules", () => {
 
   it("executes buildLedgerCacheKey baseline smoke check", () => {
     const res = buildLedgerCacheKey("t1", "orders", 2);
-    expect(res).toBeDefined();
+    expect(res).toBe("v1:t1:orders:p2");
+    const resNegative = buildLedgerCacheKey("t1", "orders", -5);
+    expect(resNegative).toBe("v1:t1:orders:p1");
   });
 
   it("executes decodeOffsetCursor baseline smoke check", () => {
