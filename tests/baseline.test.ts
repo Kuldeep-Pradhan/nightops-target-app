@@ -212,8 +212,13 @@ describe("ShopStream Ledger baseline modules", () => {
     expect(res).toBeDefined();
   });
 
-  it("executes summarizeBatchOutcomes baseline smoke check", () => {
-    const res = summarizeBatchOutcomes([{ ok: true, retries: 0 }, { ok: false, retries: 3 }]);
-    expect(res).toBeDefined();
+  it("summarizeBatchOutcomes aggregates outcomes correctly", () => {
+    expect(summarizeBatchOutcomes([])).toBe("EMPTY");
+    expect(summarizeBatchOutcomes([{ ok: false, retries: 0 }])).toBe("TOTAL_FAILURE");
+    expect(summarizeBatchOutcomes([{ ok: true, retries: 0 }, { ok: false, retries: 1 }])).toBe("PARTIAL_DEGRADATION");
+    expect(summarizeBatchOutcomes([{ ok: true, retries: 0 }, { ok: true, retries: 5 }])).toBe("HEALTHY_WITH_RETRIES");
+    expect(summarizeBatchOutcomes([{ ok: true, retries: 0 }, { ok: true, retries: 0 }])).toBe("HEALTHY");
+    // Test numeric sorting edge case where default string sort would place 10 before 2
+    expect(summarizeBatchOutcomes([{ ok: true, retries: 2 }, { ok: true, retries: 10 }])).toBe("HEALTHY_WITH_RETRIES");
   });
 });
