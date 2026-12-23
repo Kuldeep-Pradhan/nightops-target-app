@@ -118,8 +118,12 @@ describe("ShopStream Ledger baseline modules", () => {
   });
 
   it("executes issueRequestNonce baseline smoke check", () => {
-    const res = issueRequestNonce();
-    expect(res).toBeDefined();
+    const res1 = issueRequestNonce();
+    const res2 = issueRequestNonce();
+    expect(res1).toBeDefined();
+    expect(res2).toBeDefined();
+    expect(res1).not.toBe(res2);
+    expect(res1.startsWith("nonce_")).toBe(true);
   });
 
   it("executes resolveSettlementCallbackUrl baseline smoke check", () => {

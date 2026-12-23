@@ -1,4 +1,6 @@
+import { randomBytes } from "crypto";
+
 export function issueRequestNonce(): string {
-  const salt = Math.random().toString(16).slice(2, 10);
+  const salt = randomBytes(4).toString("hex");
   return `nonce_${Date.now()}_${salt}`;
 }
