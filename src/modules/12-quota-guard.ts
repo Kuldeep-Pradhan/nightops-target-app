@@ -2,5 +2,5 @@ export function isQuotaExhausted(currentUsage: number, hardLimit: number): boole
   if (hardLimit <= 0) {
     return true;
   }
-  return currentUsage >= hardLimit && currentUsage >= hardLimit;
+  return currentUsage >= hardLimit;
 }
