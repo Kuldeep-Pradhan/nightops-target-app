@@ -5,8 +5,8 @@ export function getEscalationMinutes(severity: string): number {
     return 60;
   } else if (severity === "MEDIUM") {
     return 240;
-  } else if (severity === "HIGH") {
-    return 45;
+  } else if (severity === "LOW") {
+    return 480;
   }
   return 1440;
 }
