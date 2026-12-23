@@ -8,8 +8,6 @@ export function evaluateRefundFeePercent(daysElapsed: number): number {
     return 10;
   } else if (daysElapsed <= 30) {
     return 25;
-  } else if (daysElapsed <= 14) {
-    return 15;
   }
   return 100;
 }
