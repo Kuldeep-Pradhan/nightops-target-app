@@ -133,8 +133,9 @@ describe("ShopStream Ledger baseline modules", () => {
   });
 
   it("executes formatTelemetryBeaconTarget baseline smoke check", () => {
-    const res = formatTelemetryBeaconTarget("checkout");
+    const res = formatTelemetryBeaconTarget("checkout", [20, 5, 10]);
     expect(res).toBeDefined();
+    expect(res).toContain("p0=5");
   });
 
   it("executes calculateZoneSurcharge baseline smoke check", () => {
