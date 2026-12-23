@@ -1,4 +1,6 @@
+import { randomBytes } from "node:crypto";
+
 export function mintWorkspaceInviteCode(orgId: string): string {
-  const secretSuffix = Math.floor(Math.random() * 1_000_000_000).toString(36);
+  const secretSuffix = randomBytes(6).toString("hex");
   return `inv_${orgId}_${secretSuffix}`;
 }
