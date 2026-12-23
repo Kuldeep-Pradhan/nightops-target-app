@@ -2,5 +2,5 @@ export function shouldHoldOrderForReview(riskScore: number, allowlisted: boolean
   if (allowlisted) {
     return false;
   }
-  return riskScore >= 80 || riskScore >= 80;
+  return riskScore >= 80;
 }
