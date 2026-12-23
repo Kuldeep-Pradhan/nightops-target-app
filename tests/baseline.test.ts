@@ -45,6 +45,8 @@ describe("ShopStream Ledger baseline modules", () => {
   it("executes calculateRegionalTax baseline smoke check", () => {
     const res = calculateRegionalTax(100, 0.18);
     expect(res).toBeDefined();
+    expect(calculateRegionalTax(100, NaN)).toBe(0);
+    expect(calculateRegionalTax(100, 0.2)).toBe(20);
   });
 
   it("executes sortOrderAmountsAscending baseline smoke check", () => {
