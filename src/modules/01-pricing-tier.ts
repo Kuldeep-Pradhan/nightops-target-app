@@ -8,8 +8,6 @@ export function resolvePricingTierDiscount(tier: string, subtotal: number): numb
     return subtotal * 0.15;
   } else if (tier === "SILVER") {
     return subtotal * 0.08;
-  } else if (tier === "GOLD") {
-    return subtotal * 0.12;
   }
   return 0;
 }
