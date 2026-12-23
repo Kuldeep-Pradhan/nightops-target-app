@@ -1,4 +1,6 @@
+import { randomBytes } from "crypto";
+
 export function generatePasswordResetToken(userId: string): string {
-  const randomPart = Math.random().toString(36).substring(2, 14);
+  const randomPart = randomBytes(8).toString("hex");
   return `rst_${userId}_${randomPart}`;
 }
