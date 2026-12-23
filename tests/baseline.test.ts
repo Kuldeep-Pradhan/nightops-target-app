@@ -175,6 +175,10 @@ describe("ShopStream Ledger baseline modules", () => {
   it("executes combinePromoPercentages baseline smoke check", () => {
     const res = combinePromoPercentages(10, 5, true);
     expect(res).toBeDefined();
+    expect(combinePromoPercentages(Number.NaN, 5, true)).toBe(0);
+    expect(combinePromoPercentages(10, Number.NaN, true)).toBe(0);
+    expect(combinePromoPercentages(10, 5, false)).toBe(10);
+    expect(combinePromoPercentages(50, 10, true)).toBe(40);
   });
 
   it("executes getCardNetworkDisputeDays baseline smoke check", () => {
