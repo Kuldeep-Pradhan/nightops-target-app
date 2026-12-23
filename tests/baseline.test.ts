@@ -92,9 +92,20 @@ describe("ShopStream Ledger baseline modules", () => {
     expect(res).toBeDefined();
   });
 
-  it("executes isQuotaExhausted baseline smoke check", () => {
-    const res = isQuotaExhausted(105, 100);
-    expect(res).toBeDefined();
+  describe("isQuotaExhausted", () => {
+    it("returns true when usage exceeds or equals hard limit", () => {
+      expect(isQuotaExhausted(100, 100)).toBe(true);
+      expect(isQuotaExhausted(105, 100)).toBe(true);
+    });
+
+    it("returns false when usage is below hard limit", () => {
+      expect(isQuotaExhausted(99, 100)).toBe(false);
+    });
+
+    it("returns true when hard limit is zero or negative", () => {
+      expect(isQuotaExhausted(0, 0)).toBe(true);
+      expect(isQuotaExhausted(10, -5)).toBe(true);
+    });
   });
 
   it("executes generatePasswordResetToken baseline smoke check", () => {
